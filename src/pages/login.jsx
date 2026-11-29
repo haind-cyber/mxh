@@ -57,12 +57,6 @@ function Login() {
     })();
   }, []);
 
-  // useEffect(() => {
-  //   if (cachedInstanceURL) {
-  //     instanceURLRef.current.value = cachedInstanceURL.toLowerCase();
-  //   }
-  // }, []);
-
   const submitInstance = (instanceURL) => {
     if (!instanceURL) return;
 
@@ -197,18 +191,6 @@ function Login() {
 
   const onSubmit = (e) => {
     e.preventDefault();
-    // const { elements } = e.target;
-    // let instanceURL = elements.instanceURL.value.toLowerCase();
-    // // Remove protocol from instance URL
-    // instanceURL = instanceURL.replace(/^https?:\/\//, '').replace(/\/+$/, '');
-    // // Remove @acct@ or acct@ from instance URL
-    // instanceURL = instanceURL.replace(/^@?[^@]+@/, '');
-    // if (!/\./.test(instanceURL)) {
-    //   instanceURL = instancesList.find((instance) =>
-    //     instance.includes(instanceURL),
-    //   );
-    // }
-    // submitInstance(instanceURL);
     submitInstance(selectedInstanceText);
   };
 
@@ -238,7 +220,6 @@ function Login() {
             id="instanceURL"
             ref={instanceURLRef}
             disabled={uiState === 'loading'}
-            // list="instances-list"
             autocorrect="off"
             autocapitalize="off"
             autocomplete="off"
@@ -271,11 +252,6 @@ function Login() {
               <Trans>e.g. &ldquo;mastodon.social&rdquo;</Trans>
             </div>
           )}
-          {/* <datalist id="instances-list">
-            {instancesList.map((instance) => (
-              <option value={instance} />
-            ))}
-          </datalist> */}
         </label>
         {uiState === 'error' && (
           <p class="error">
@@ -297,6 +273,15 @@ function Login() {
         </div>
         <Loader hidden={uiState !== 'loading'} />
         <hr />
+        <p>
+          <a
+            href="https://mxh.nguyenduchai.com/auth/sign_up"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Trans>Sign up</Trans>
+          </a>
+        </p>
         {!DEFAULT_INSTANCE && (
           <p>
             <a href="https://joinmastodon.org/servers" target="_blank">
