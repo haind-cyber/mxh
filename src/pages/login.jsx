@@ -306,6 +306,7 @@ function Login() {
             Chưa có tài khoản? Đăng ký ngay (Sign up)
           </a>
         </p>
+         <p>
           <Link to="/">
             <Trans>Go home</Trans>
           </Link>
