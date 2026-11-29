@@ -297,16 +297,14 @@ function Login() {
         </div>
         <Loader hidden={uiState !== 'loading'} />
         <hr />
+        {!DEFAULT_INSTANCE && (
+          <p>
+            <a href="https://joinmastodon.org/servers" target="_blank">
+              <Trans>Don't have an account? Create one!</Trans>
+            </a>
+          </p>
+        )}
         <p>
-          <a
-            href="https://mxh.nguyenduchai.com/signup"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Chưa có tài khoản? Đăng ký ngay (Sign up)
-          </a>
-        </p>
-         <p>
           <Link to="/">
             <Trans>Go home</Trans>
           </Link>
