@@ -275,7 +275,7 @@ function Login() {
         <hr />
         <p>
           <a
-            href="https://mxh.nguyenduchai.com/auth/sign_up"
+            href="https://mxh.nguyenduchai.com/signup"
             target="_blank"
             rel="noopener noreferrer"
           >
