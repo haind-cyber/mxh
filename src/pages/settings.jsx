@@ -985,22 +985,22 @@ function Settings({ onClose }) {
               }}
             />
             <div>
-              <b>Phanpy</b>{' '}
+              <b>VoiNetwork</b>{' '}
               <a
-                href="https://hachyderm.io/@phanpy"
+                href="https://mxh.nguyenduchai.com/@nguyenduchai"
                 // target="_blank"
                 rel="noopener"
                 onClick={(e) => {
                   e.preventDefault();
-                  states.showAccount = 'phanpy@hachyderm.io';
+                  states.showAccount = 'nguyenduchai@mxh.nguyenduchai.com';
                 }}
               >
-                @phanpy
+                @nguyenduchai
               </a>
               <br />
               <Trans>
                 <a
-                  href="https://github.com/cheeaun/phanpy"
+                  href="https://github.com/haind-cyber/mxh"
                   target="_blank"
                   rel="noopener"
                 >
@@ -1008,22 +1008,22 @@ function Settings({ onClose }) {
                 </a>{' '}
                 by{' '}
                 <a
-                  href="https://mastodon.social/@cheeaun"
+                  href="https://mxh.nguyenduchai.com/@nguyenduchai"
                   // target="_blank"
                   rel="noopener"
                   onClick={(e) => {
                     e.preventDefault();
-                    states.showAccount = 'cheeaun@mastodon.social';
+                    states.showAccount = 'nguyenduchai@mxh.nguyenduchai.com';
                   }}
                 >
-                  @cheeaun
+                  @nguyenduchai
                 </a>
               </Trans>
             </div>
           </div>
           <p>
             <a
-              href="https://github.com/sponsors/cheeaun"
+              href="https://aiquant.bitcoinpeakdip.com"
               target="_blank"
               rel="noopener"
             >
@@ -1031,7 +1031,7 @@ function Settings({ onClose }) {
             </a>{' '}
             &middot;{' '}
             <a
-              href="https://www.buymeacoffee.com/cheeaun"
+              href="https://aiquant.bitcoinpeakdip.com"
               target="_blank"
               rel="noopener"
             >
@@ -1039,7 +1039,7 @@ function Settings({ onClose }) {
             </a>{' '}
             &middot;{' '}
             <a
-              href="https://patreon.com/cheeaun"
+              href="https://aiquant.bitcoinpeakdip.com"
               target="_blank"
               rel="noopener"
             >
