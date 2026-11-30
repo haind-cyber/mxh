@@ -639,12 +639,12 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
         pRetry(() => masto.v1.statuses.$select(id).fetch(), {
           retries: 4,
         });
-      const contextFetch = pRetry(
-        () => masto.v1.statuses.$select(id).context.fetch(),
-        {
-          retries: heroStatus?._deleted ? 1 : 8,
-        },
-      );
+      const contextFetch = authenticated
+        ? pRetry(() => masto.v1.statuses.$select(id).context.fetch(), {
+            retries: heroStatus?._deleted ? 1 : 8,
+          })
+        : Promise.resolve({ ancestors: [], descendants: [] });
+
 
       if (hasStatus && !reloadHero) {
         console.debug('Hero status is cached');
@@ -1134,7 +1134,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
               {!authenticated ? (
                 <div class="post-status-banner">
                   <p>
-                    Đăng nhập hoặc tạo tài khoản trên <b>VoiNetwork</b> để tương
+                    Active Plans trên tài khoản <b>AIQuant</b> sau đó sẽ được cấp tài khoản <b>VoiNetwork</b> để tương
                     tác, bình luận và chia sẻ bài viết này.
                   </p>
                   <div style={{ display: 'flex', gap: '8px' }}>
@@ -1149,7 +1149,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                       <Trans>Log in</Trans>
                     </Link>
                     <a
-                      href="https://nguyenduchai.com"
+                      href="https://aiquant.bitcoinpeakdip.com"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="button light"
