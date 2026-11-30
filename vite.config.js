@@ -170,7 +170,7 @@ export default defineConfig(({ command }) => {
                 },
                 {
                   property: 'og:description',
-                  content: 'Minimalistic opinionated Mastodon web client',
+                  content: 'Space Science, Rocket Technology & Quantitative Finance Sharing Network',
                 },
                 {
                   property: 'og:image',

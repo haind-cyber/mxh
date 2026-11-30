@@ -4,7 +4,7 @@
 Phanpy
 ===
 
-**Minimalistic opinionated Mastodon web client.**
+**Space Science, Rocket Technology & Quantitative Finance Sharing Network.**
 </div>
 
 ![Fancy screenshot](readme-assets/fancy-screenshot.jpg)
