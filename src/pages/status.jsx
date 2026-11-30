@@ -1131,60 +1131,77 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                   forceTranslate={translate}
                 />
               </InView>
-              {uiState !== 'loading' && !authenticated ? (
+              {!authenticated ? (
                 <div class="post-status-banner">
                   <p>
-                    <Trans>
-                      You're not logged in. Interactions (reply, boost, etc) are
-                      not possible.
-                    </Trans>
+                    Đăng nhập hoặc tạo tài khoản trên <b>VoiNetwork</b> để tương
+                    tác, bình luận và chia sẻ bài viết này.
                   </p>
-                  <Link
-                    to={
-                      DEFAULT_INSTANCE
-                        ? `/login?instance=${DEFAULT_INSTANCE}&submit=1`
-                        : '/login'
-                    }
-                    class="button"
-                  >
-                    <Trans>Log in</Trans>
-                  </Link>
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    <Link
+                      to={
+                        DEFAULT_INSTANCE
+                          ? `/login?instance=${DEFAULT_INSTANCE}&submit=1`
+                          : '/login'
+                      }
+                      class="button"
+                    >
+                      <Trans>Log in</Trans>
+                    </Link>
+                    <a
+                      href="https://nguyenduchai.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="button light"
+                    >
+                      Đăng ký tài khoản
+                    </a>
+                  </div>
                 </div>
               ) : (
-                <>
-                  {!sameInstance && currentMasto?.config?.props?.accessToken && (
-                    <div class="post-status-banner">
-                      <p>
-                        <Trans>
-                          This post is from another server (<b>{instance}</b>).
-                          Interactions (reply, boost, etc) are not possible.
-                        </Trans>
-                      </p>
-                    </div>
-                  )}
-                  {!currentMasto?.config?.props?.accessToken && (
-                    <div class="post-status-banner">
-                      <p>
-                        Đăng nhập hoặc tạo tài khoản trên <b>VoiNetwork</b> để tương tác, bình luận và chia sẻ bài viết này.
-                      </p>
-                      <div style={{ display: 'flex', gap: '8px' }}>
-                        <a href="#/login" class="button">
-                          Đăng nhập
-                        </a>
-                        <a
-                          href="https://nguyenduchai.com"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="button light"
-                        >
-                          Đăng ký tài khoản
-                        </a>
-                      </div>
-                    </div>
-                  )}
-                </>
+                !sameInstance && (
+                  <div class="post-status-banner">
+                    <p>
+                      <Trans>
+                        This post is from another server (<b>{instance}</b>).
+                        Interactions (reply, boost, etc) are not possible.
+                      </Trans>
+                    </p>
+                    <button
+                      type="button"
+                      disabled={uiState === 'loading'}
+                      onClick={() => {
+                        setUIState('loading');
+                        (async () => {
+                          try {
+                            const results = await currentMasto.v2.search.list({
+                              q: heroStatus.url,
+                              type: 'statuses',
+                              resolve: true,
+                              limit: 1,
+                            });
+                            if (results.statuses.length) {
+                              const status = results.statuses[0];
+                              location.hash = currentInstance
+                                ? `/${currentInstance}/s/${status.id}`
+                                : `/s/${status.id}`;
+                            } else {
+                              throw new Error('No results');
+                            }
+                          } catch (e) {
+                            setUIState('default');
+                            alert(t`Error: ${e}`);
+                            console.error(e);
+                          }
+                        })();
+                      }}
+                    >
+                      <Icon icon="transfer" />{' '}
+                      <Trans>Switch to my server to enable interactions</Trans>
+                    </button>
+                  </div>
+                )
               )}
-
             </>
           ) : (
             <StatusParent
