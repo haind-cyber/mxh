@@ -4938,7 +4938,7 @@ msgid "No trending posts."
 msgstr "Brak popularnych wpisów."
 
 #: src/pages/welcome.jsx:52
-msgid "Space Science, Rocket Technology & Quantitative Finance Sharing Network."
+msgid "Space Science, Rocket Technology & Quantitative Finance Knowledge Hub."
 msgstr "Minimalistyczny, oryginalny klient webowy dla Mastodon."
 
 #: src/pages/welcome.jsx:63

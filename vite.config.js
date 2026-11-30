@@ -170,7 +170,7 @@ export default defineConfig(({ command }) => {
                 },
                 {
                   property: 'og:description',
-                  content: 'Space Science, Rocket Technology & Quantitative Finance Sharing Network',
+                  content: 'Space Science, Rocket Technology & Quantitative Finance Knowledge Hub',
                 },
                 {
                   property: 'og:image',
@@ -242,7 +242,7 @@ export default defineConfig(({ command }) => {
           scope: './',
           name: CLIENT_NAME,
           short_name: CLIENT_NAME,
-          description: 'Space Science, Rocket Technology & Quantitative Finance Sharing Network.',
+          description: 'Space Science, Rocket Technology & Quantitative Finance Knowledge Hub.',
           // https://github.com/cheeaun/phanpy/issues/231
           theme_color: undefined,
           background_color: '#b7cdf9', // background for splash

@@ -4,7 +4,7 @@
 Phanpy
 ===
 
-**Space Science, Rocket Technology & Quantitative Finance Sharing Network.**
+**Space Science, Rocket Technology & Quantitative Finance Knowledge Hub.**
 </div>
 
 ![Fancy screenshot](readme-assets/fancy-screenshot.jpg)

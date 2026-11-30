@@ -49,7 +49,7 @@ function Welcome() {
             <img src={logoText} alt="VoiNetwork" width="180" height="52" />
           </h1>
           <p class="desc">
-            <Trans>Space Science, Rocket Technology & Quantitative Finance Sharing Network.</Trans>
+            <Trans>Space Science, Rocket Technology & Quantitative Finance Knowledge Hub.</Trans>
           </p>
           <p>
             <Link
