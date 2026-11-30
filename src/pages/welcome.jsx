@@ -93,7 +93,7 @@ function Welcome() {
               />
               <img
                 src={homeMobileLight}
-                alt={t`Screenshot of Phanpy home timeline on mobile device`}
+                alt={t`Screenshot of VoiNetwork home timeline on mobile device`}
                 width="375"
                 height="812"
                 loading="lazy"
@@ -110,7 +110,7 @@ function Welcome() {
               />
               <img
                 src={homeTabletLight}
-                alt={t`Screenshot of Phanpy home timeline on tablet device`}
+                alt={t`Screenshot of VoiNetwork home timeline on tablet device`}
                 width="768"
                 height="1024"
                 loading="lazy"
