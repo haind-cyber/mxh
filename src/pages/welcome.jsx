@@ -229,19 +229,19 @@ function Welcome() {
         )}
         <p>
           <Trans>
-            <a href="https://github.com/cheeaun/phanpy" target="_blank">
+            <a href="https://github.com/haind-cyber/mxh" target="_blank">
               Built
             </a>{' '}
             by{' '}
             <a
-              href="https://mastodon.social/@cheeaun"
+              href="https://mxh.nguyenduchai.com"
               target="_blank"
               onClick={(e) => {
                 e.preventDefault();
-                states.showAccount = 'cheeaun@mastodon.social';
+                states.showAccount = 'nguyenduchai@mxh.nguyenduchai.com';
               }}
             >
-              @cheeaun
+              @nguyenduchai
             </a>
             .{' '}
             <a href={PRIVACY_POLICY_URL} target="_blank">
