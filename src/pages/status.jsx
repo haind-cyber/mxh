@@ -1151,49 +1151,72 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                   </Link>
                 </div>
               ) : (
-                !sameInstance && (
-                  <div class="post-status-banner">
-                    <p>
-                      <Trans>
-                        This post is from another server (<b>{instance}</b>).
-                        Interactions (reply, boost, etc) are not possible.
-                      </Trans>
-                    </p>
-                    <button
-                      type="button"
-                      disabled={uiState === 'loading'}
-                      onClick={() => {
-                        setUIState('loading');
-                        (async () => {
-                          try {
-                            const results = await currentMasto.v2.search.list({
-                              q: heroStatus.url,
-                              type: 'statuses',
-                              resolve: true,
-                              limit: 1,
-                            });
-                            if (results.statuses.length) {
-                              const status = results.statuses[0];
-                              location.hash = currentInstance
-                                ? `/${currentInstance}/s/${status.id}`
-                                : `/s/${status.id}`;
-                            } else {
-                              throw new Error('No results');
+                <>
+                  {!sameInstance && currentInstance && (
+                    <div class="post-status-banner">
+                      <p>
+                        <Trans>
+                          This post is from another server (<b>{instance}</b>).
+                          Interactions (reply, boost, etc) are not possible.
+                        </Trans>
+                      </p>
+                      <button
+                        type="button"
+                        disabled={uiState === 'loading'}
+                        onClick={() => {
+                          setUIState('loading');
+                          (async () => {
+                            try {
+                              const results = await currentMasto.v2.search.list({
+                                q: heroStatus.url,
+                                type: 'statuses',
+                                resolve: true,
+                                limit: 1,
+                              });
+                              if (results.statuses.length) {
+                                const status = results.statuses;
+                                location.hash = currentInstance
+                                  ? `/${currentInstance}/s/${status.id}`
+                                  : `/s/${status.id}`;
+                              } else {
+                                throw new Error('No results');
+                              }
+                            } catch (e) {
+                              setUIState('default');
+                              alert(t`Error: ${e}`);
+                              console.error(e);
                             }
-                          } catch (e) {
-                            setUIState('default');
-                            alert(t`Error: ${e}`);
-                            console.error(e);
-                          }
-                        })();
-                      }}
-                    >
-                      <Icon icon="transfer" />{' '}
-                      <Trans>Switch to my server to enable interactions</Trans>
-                    </button>
-                  </div>
-                )
+                          })();
+                        }}
+                      >
+                        <Icon icon="transfer" />{' '}
+                        <Trans>Switch to my server to enable interactions</Trans>
+                      </button>
+                    </div>
+                  )}
+                  {!currentInstance && (
+                    <div class="post-status-banner">
+                      <p>
+                        Tạo tài khoản trên <b>AIQuant</b> để được hỗ trợ kích hoạt tài khoản <b>VoiNetwork</b>.
+                      </p>
+                      <div style={{ display: 'flex', gap: '8px' }}>
+                        <a href="#/login" class="button">
+                          Đăng nhập
+                        </a>
+                        <a
+                          href="https://aiquant.bitcoinpeakdip.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="button light"
+                        >
+                          Đăng ký tài khoản
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
+
             </>
           ) : (
             <StatusParent
