@@ -1152,7 +1152,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                 </div>
               ) : (
                 <>
-                  {!sameInstance && currentInstance && (
+                  {!sameInstance && currentMasto?.config?.props?.accessToken && (
                     <div class="post-status-banner">
                       <p>
                         <Trans>
@@ -1160,51 +1160,19 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
                           Interactions (reply, boost, etc) are not possible.
                         </Trans>
                       </p>
-                      <button
-                        type="button"
-                        disabled={uiState === 'loading'}
-                        onClick={() => {
-                          setUIState('loading');
-                          (async () => {
-                            try {
-                              const results = await currentMasto.v2.search.list({
-                                q: heroStatus.url,
-                                type: 'statuses',
-                                resolve: true,
-                                limit: 1,
-                              });
-                              if (results.statuses.length) {
-                                const status = results.statuses;
-                                location.hash = currentInstance
-                                  ? `/${currentInstance}/s/${status.id}`
-                                  : `/s/${status.id}`;
-                              } else {
-                                throw new Error('No results');
-                              }
-                            } catch (e) {
-                              setUIState('default');
-                              alert(t`Error: ${e}`);
-                              console.error(e);
-                            }
-                          })();
-                        }}
-                      >
-                        <Icon icon="transfer" />{' '}
-                        <Trans>Switch to my server to enable interactions</Trans>
-                      </button>
                     </div>
                   )}
-                  {!currentInstance && (
+                  {!currentMasto?.config?.props?.accessToken && (
                     <div class="post-status-banner">
                       <p>
-                        Tạo tài khoản trên <b>AIQuant</b> để được hỗ trợ kích hoạt tài khoản <b>VoiNetwork</b>.
+                        Đăng nhập hoặc tạo tài khoản trên <b>VoiNetwork</b> để tương tác, bình luận và chia sẻ bài viết này.
                       </p>
                       <div style={{ display: 'flex', gap: '8px' }}>
                         <a href="#/login" class="button">
                           Đăng nhập
                         </a>
                         <a
-                          href="https://aiquant.bitcoinpeakdip.com"
+                          href="https://nguyenduchai.com"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="button light"
