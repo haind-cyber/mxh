@@ -1,6 +1,7 @@
 import './welcome.css';
 
 import { Trans, useLingui } from '@lingui/react/macro';
+import { useState } from 'preact/hooks';
 
 import boostsCarouselUrl from '../assets/features/boosts-carousel.jpg';
 import catchupUrl from '../assets/features/catch-up.png';
@@ -14,8 +15,10 @@ import homeMobileLight from '../assets/screenshots/home-mobile-light@2x.png';
 import homeTabletDark from '../assets/screenshots/home-tablet-dark@2x.png';
 import homeTabletLight from '../assets/screenshots/home-tablet-light@2x.png';
 
+import Icon from '../components/icon';
 import LangSelector from '../components/lang-selector';
 import Link from '../components/link';
+import Public from './public';
 import states from '../utils/states';
 import useTitle from '../utils/useTitle';
 
@@ -39,6 +42,7 @@ const appVersion = __COMMIT_TIME__
 
 function Welcome() {
   const { t } = useLingui();
+  const [showPublicPosts, setShowPublicPosts] = useState(false);
   useTitle(null, ['/', '/welcome']);
   return (
     <main id="welcome">
@@ -174,9 +178,7 @@ function Welcome() {
                 <Trans>Nested comments thread</Trans>
               </h4>
               <p>
-                <Trans>
-                  Effortlessly follow conversations. Semi-collapsible replies.
-                </Trans>
+                <Trans>Effortlessly follow conversations. Semi-collapsible replies.</Trans>
               </p>
             </div>
           </section>
@@ -254,6 +256,35 @@ function Welcome() {
           <LangSelector />
         </div>
       </footer>
+      <div class="welcome-public-feed">
+        {showPublicPosts && (
+          <section
+            id="welcome-public-posts"
+            class="welcome-public-feed__panel"
+            aria-label={t`Public posts`}
+          >
+            <Public columnMode instance={DEFAULT_INSTANCE || undefined} />
+          </section>
+        )}
+        <button
+          class="welcome-public-feed__button"
+          type="button"
+          aria-expanded={showPublicPosts}
+          aria-controls="welcome-public-posts"
+          onClick={() => setShowPublicPosts((show) => !show)}
+        >
+          {showPublicPosts ? (
+            <Icon icon="x" size="l" alt={t`Close`} />
+          ) : (
+            <span class="welcome-public-feed__globe" aria-hidden="true">
+              🌐
+            </span>
+          )}
+          <span>
+            {showPublicPosts ? t`Close` : t`Public posts`}
+          </span>
+        </button>
+      </div>
     </main>
   );
 }
