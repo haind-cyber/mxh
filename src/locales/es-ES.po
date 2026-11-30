@@ -4938,7 +4938,7 @@ msgid "No trending posts."
 msgstr "No hay publicaciones en tendencia."
 
 #: src/pages/welcome.jsx:52
-msgid "A minimalistic opinionated Mastodon web client."
+msgid "Space Science, Rocket Technology & Quantitative Finance Sharing Network."
 msgstr "Un cliente web minimalista para Mastodon que hace las cosas a su manera."
 
 #: src/pages/welcome.jsx:63

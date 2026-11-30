@@ -4938,7 +4938,7 @@ msgid "No trending posts."
 msgstr "Ulac tisuffaɣ tinezzaɣ."
 
 #: src/pages/welcome.jsx:52
-msgid "A minimalistic opinionated Mastodon web client."
+msgid "Space Science, Rocket Technology & Quantitative Finance Sharing Network."
 msgstr "Amsaɣ n Mastodon yella yettwali-t s tmuɣli taḥeqqart."
 
 #: src/pages/welcome.jsx:63

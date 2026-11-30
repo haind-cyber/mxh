@@ -4938,7 +4938,7 @@ msgid "No trending posts."
 msgstr "没有热门嘟文。"
 
 #: src/pages/welcome.jsx:52
-msgid "A minimalistic opinionated Mastodon web client."
+msgid "Space Science, Rocket Technology & Quantitative Finance Sharing Network."
 msgstr "简约、有特点的 Mastodon 网页客户端。"
 
 #: src/pages/welcome.jsx:63

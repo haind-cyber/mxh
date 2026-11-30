@@ -49,7 +49,7 @@ function Welcome() {
             <img src={logoText} alt="Phanpy" width="180" height="52" />
           </h1>
           <p class="desc">
-            <Trans>A minimalistic opinionated Mastodon web client.</Trans>
+            <Trans>Space Science, Rocket Technology & Quantitative Finance Sharing Network.</Trans>
           </p>
           <p>
             <Link
